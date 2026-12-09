@@ -48,6 +48,10 @@ To install the latest stable version of this component, open a console and execu
 $ composer require ajgl/composer-symlinker
 ```
 
+Run the following command to allow the plugin execution:
+```
+$ composer config allow-plugins.ajgl/composer-symlinker true
+```
 
 Usage
 -----
@@ -120,13 +124,13 @@ You will see the following messages in the composer output:
 ```
 Creating symlinks
  Symlinking package "twbs/bootstrap"
-  Symlinking "/home/aj/tmp/lala/vendor/twbs/bootstrap/dist/css" to "/home/aj/tmp/lala/web/assets/css/bootstrap": symlink created
-  Symlinking "/home/aj/tmp/lala/vendor/twbs/bootstrap/dist/js" to "/home/aj/tmp/lala/web/assets/js/bootstrap": symlink created
-  Symlinking "/home/aj/tmp/lala/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.eot" to "/home/aj/tmp/lala/web/assets/fonts/glyphicons-halflings-regular.eot": symlink created
-  Symlinking "/home/aj/tmp/lala/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.svg" to "/home/aj/tmp/lala/web/assets/fonts/glyphicons-halflings-regular.svg": symlink created
-  Symlinking "/home/aj/tmp/lala/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf" to "/home/aj/tmp/lala/web/assets/fonts/glyphicons-halflings-regular.ttf": symlink created
-  Symlinking "/home/aj/tmp/lala/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.woff" to "/home/aj/tmp/lala/web/assets/fonts/glyphicons-halflings-regular.woff": symlink created
-  Symlinking "/home/aj/tmp/lala/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2" to "/home/aj/tmp/lala/web/assets/fonts/glyphicons-halflings-regular.woff2": symlink created
+  Symlinking "/home/user/foobar/vendor/twbs/bootstrap/dist/css" to "/home/user/foobar/web/assets/css/bootstrap": symlink created
+  Symlinking "/home/user/foobar/vendor/twbs/bootstrap/dist/js" to "/home/user/foobar/web/assets/js/bootstrap": symlink created
+  Symlinking "/home/user/foobar/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.eot" to "/home/user/foobar/web/assets/fonts/glyphicons-halflings-regular.eot": symlink created
+  Symlinking "/home/user/foobar/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.svg" to "/home/user/foobar/web/assets/fonts/glyphicons-halflings-regular.svg": symlink created
+  Symlinking "/home/user/foobar/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf" to "/home/user/foobar/web/assets/fonts/glyphicons-halflings-regular.ttf": symlink created
+  Symlinking "/home/user/foobar/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.woff" to "/home/user/foobar/web/assets/fonts/glyphicons-halflings-regular.woff": symlink created
+  Symlinking "/home/user/foobar/vendor/twbs/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2" to "/home/user/foobar/web/assets/fonts/glyphicons-halflings-regular.woff2": symlink created
 ```
 
 ### 4. Packages not available at packagist.org

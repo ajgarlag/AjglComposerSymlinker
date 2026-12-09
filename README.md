@@ -4,6 +4,7 @@ AjglComposerSymlinker
 The AjglComposerSymlinker component provides a Composer plugin to symlink paths from packages installed with
 composer to a different location. It is intended for use with web assets.
 
+[![Build Status](https://github.com/ajgarlag/AjglComposerSymlinker/actions/workflows/ci.yaml/badge.svg)](https://github.com/ajgarlag/AjglComposerSymlinker/actions/workflows/ci.yaml)
 [![Latest Stable Version](https://poser.pugx.org/ajgl/composer-symlinker/v/stable.png)](https://packagist.org/packages/ajgl/composer-symlinker)
 [![Latest Unstable Version](https://poser.pugx.org/ajgl/composer-symlinker/v/unstable.png)](https://packagist.org/packages/ajgl/composer-symlinker)
 [![Total Downloads](https://poser.pugx.org/ajgl/composer-symlinker/downloads.png)](https://packagist.org/packages/ajgl/composer-symlinker)

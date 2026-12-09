@@ -19,7 +19,7 @@ use Symfony\Component\Filesystem\Exception\IOException;
 
 final class Symlinker
 {
-    const EXTRA_PARAMETER = 'ajgl-symlinks';
+    public const EXTRA_PARAMETER = 'ajgl-symlinks';
 
     /** @var Filesystem */
     private $filesystem;
@@ -29,7 +29,7 @@ final class Symlinker
         $this->filesystem = new Filesystem();
     }
 
-    public function symlinkOnEvent(Event $event)
+    public function symlinkOnEvent(Event $event): void
     {
         $extra = $event->getComposer()->getPackage()->getExtra();
 
@@ -59,12 +59,12 @@ final class Symlinker
                 }
 
                 $packageInstallPath = $event->getComposer()->getInstallationManager()->getInstallPath($package);
-                $sourcePath = realpath($packageInstallPath.DIRECTORY_SEPARATOR.$source);
+                $sourcePath = realpath($packageInstallPath . DIRECTORY_SEPARATOR . $source);
                 if (false === $sourcePath || !file_exists($sourcePath)) {
                     throw new \RuntimeException(sprintf('Source path "%s" for package "%s" does not exist.', $sourcePath, $package->getName()));
                 }
 
-                $destinationPath = getcwd().DIRECTORY_SEPARATOR.$destination;
+                $destinationPath = getcwd() . DIRECTORY_SEPARATOR . $destination;
 
                 $this->link($sourcePath, $destinationPath, $event->getIO());
             }

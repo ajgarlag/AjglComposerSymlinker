@@ -19,17 +19,11 @@ use Composer\Script\Event;
 
 final class Plugin implements PluginInterface, EventSubscriberInterface
 {
-    public function activate(Composer $composer, IOInterface $io)
-    {
-    }
+    public function activate(Composer $composer, IOInterface $io) {}
 
-    public function deactivate(Composer $composer, IOInterface $io)
-    {
-    }
+    public function deactivate(Composer $composer, IOInterface $io) {}
 
-    public function uninstall(Composer $composer, IOInterface $io)
-    {
-    }
+    public function uninstall(Composer $composer, IOInterface $io) {}
 
     public function onPostInstallCmd(Event $event)
     {
@@ -43,9 +37,9 @@ final class Plugin implements PluginInterface, EventSubscriberInterface
 
     public static function getSubscribedEvents()
     {
-        return array(
-            'post-install-cmd' => array('onPostInstallCmd', 0),
-            'post-update-cmd' => array('onPostUpdateCmd', 0),
-        );
+        return [
+            'post-install-cmd' => ['onPostInstallCmd', 0],
+            'post-update-cmd' => ['onPostUpdateCmd', 0],
+        ];
     }
 }

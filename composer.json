@@ -14,11 +14,12 @@
       }
     ],
     "require": {
-        "composer-plugin-api": "^2.0"
+        "php": "^7.2.5 || ^8.0",
+        "composer-plugin-api": "^2.3.0"
     },
     "require-dev": {
-        "composer/composer": "^2.0",
-        "friendsofphp/php-cs-fixer": "^2"
+        "composer/composer": "^2.3.0",
+        "friendsofphp/php-cs-fixer": "^3.95"
     },
     "autoload": {
         "psr-4": {

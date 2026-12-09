@@ -4,6 +4,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+### Added
+- Add IOException message to RuntimeException when link failed
+
 ### Removed
 - Remove `ScriptSymlinker` class
 
@@ -64,7 +69,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## 0.1.0 - 2016-05-24
 
-[Unreleased]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.3.1...master
+[Unreleased]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.3.1...0.4.0
 [0.3.1]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.2.5...0.3.0
 [0.2.5]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.2.4...0.2.5

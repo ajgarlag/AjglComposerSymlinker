@@ -82,14 +82,20 @@ final class Symlinker
             return;
         }
 
+        $this->filesystem->ensureDirectoryExists(dirname($destinationPath));
         // After is_link(), PHP does not see that a NTFS junction is a directory until the cache is cleared
         clearstatcache(true, $destinationPath);
-        $this->filesystem->remove($destinationPath);
-        // Broken links are ignored by remove()
-        @unlink($destinationPath) || @rmdir($destinationPath);
+        if (is_dir($destinationPath) || is_file($destinationPath)) {
+            $this->filesystem->remove($destinationPath);
+        } elseif (is_link($destinationPath)) {
+            // Broken symlink, ignored by remove()
+            unlink($destinationPath);
+        } elseif (Platform::isWindows() && in_array(basename($destinationPath), scandir(dirname($destinationPath)), true)) {
+            // Broken junction. It is not a link for PHP, and file_exists() only finds it if PHP is not thread safe
+            rmdir($destinationPath);
+        }
 
         try {
-            $this->filesystem->ensureDirectoryExists(dirname($destinationPath));
             if (Platform::isWindows()) {
                 // Implement symlinks as NTFS junctions on Windows
                 $this->filesystem->junction($sourcePath, $destinationPath);

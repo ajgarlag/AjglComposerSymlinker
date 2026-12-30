@@ -93,7 +93,7 @@ final class SymlinkerTest extends TestCase
 
         self::assertStringEqualsFile('web/dist/css/app.css', 'changed');
         self::assertStringEqualsFile('web/app.css', 'changed');
-        self::assertFileDoesNotExist('web/dist/js/app.js');
+        self::assertFalse(file_exists('web/dist/js/app.js'));
     }
 
     public function testReplacesBrokenLinkWithCopy(): void
@@ -103,7 +103,7 @@ final class SymlinkerTest extends TestCase
         $this->symlink(['acme/assets' => ['dist/js/app.js' => 'web/app']], $this->createFilesystemWithoutLinks());
 
         self::assertStringEqualsFile('web/app', 'app');
-        self::assertFileDoesNotExist('vendor/acme/assets/dist/css');
+        self::assertFalse(file_exists('vendor/acme/assets/dist/css'));
     }
 
     public function testFailsIfCopyFails(): void
@@ -124,7 +124,7 @@ final class SymlinkerTest extends TestCase
         $this->symlink(['acme/assets' => ['dist/js' => 'web/assets']]);
 
         self::assertFileExists('web/assets/app.js');
-        self::assertFileDoesNotExist('web/assets/app.css');
+        self::assertFalse(file_exists('web/assets/app.css'));
         self::assertFileExists('vendor/acme/assets/dist/css/app.css');
     }
 
@@ -135,7 +135,7 @@ final class SymlinkerTest extends TestCase
         $this->symlink(['acme/assets' => ['dist/js' => 'web/assets']]);
 
         self::assertFileExists('web/assets/app.js');
-        self::assertFileDoesNotExist('vendor/acme/assets/dist/css');
+        self::assertFalse(file_exists('vendor/acme/assets/dist/css'));
     }
 
     public function testSkipsPackageThatIsNotInstalled(): void
@@ -143,7 +143,7 @@ final class SymlinkerTest extends TestCase
         $output = $this->symlink(['acme/other' => ['dist' => 'web/other']]);
 
         self::assertStringContainsString('Package "acme/other" not installed', $output);
-        self::assertFileDoesNotExist('web/other');
+        self::assertFalse(file_exists('web/other'));
     }
 
     public function testFailsIfSourceDoesNotExist(): void

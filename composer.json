@@ -19,15 +19,22 @@
     },
     "require-dev": {
         "composer/composer": "^2.3.0",
-        "friendsofphp/php-cs-fixer": "^3.95"
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpunit/phpunit": "^9.6"
     },
     "autoload": {
         "psr-4": {
             "Ajgl\\Composer\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Ajgl\\Composer\\Tests\\": "tests/"
+        }
+    },
     "scripts": {
-        "fix-cs": "vendor/bin/php-cs-fixer fix"
+        "fix-cs": "vendor/bin/php-cs-fixer fix",
+        "test": "vendor/bin/phpunit"
     },
     "extra": {
         "branch-alias": {

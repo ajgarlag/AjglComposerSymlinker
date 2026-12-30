@@ -24,9 +24,9 @@ final class Symlinker
     /** @var Filesystem */
     private $filesystem;
 
-    public function __construct()
+    public function __construct(?Filesystem $filesystem = null)
     {
-        $this->filesystem = new Filesystem();
+        $this->filesystem = $filesystem ?? new Filesystem();
     }
 
     public function symlinkOnEvent(Event $event): void
@@ -73,7 +73,8 @@ final class Symlinker
 
     private function link($sourcePath, $destinationPath, IOInterface $io)
     {
-        $io->write(sprintf('  Symlinking <info>"%s"</info> to <info>"%s"</info>', $sourcePath, $destinationPath), false, IOInterface::VERBOSE);
+        $message = sprintf('  Symlinking <info>"%s"</info> to <info>"%s"</info>', $sourcePath, $destinationPath);
+        $io->write($message, false, IOInterface::VERBOSE);
 
         if (file_exists($destinationPath) && is_link($destinationPath) && $sourcePath === realpath($destinationPath)) {
             $io->write(': already exists', true, IOInterface::VERBOSE);
@@ -101,7 +102,15 @@ final class Symlinker
                 $io->write(': <comment>symlink created</comment>', true, IOInterface::VERBOSE);
             }
         } catch (IOException $e) {
-            throw new \RuntimeException(sprintf('   Symlink from "%s" to "%s" failed! Error: "%s"', $sourcePath, $destinationPath, $e->getMessage()), 0, $e);
+            if (!$this->filesystem->copy($sourcePath, $destinationPath)) {
+                throw new \RuntimeException(sprintf('   Symlink from "%s" to "%s" failed! Error: "%s"', $sourcePath, $destinationPath, $e->getMessage()), 0, $e);
+            }
+
+            // The copy is not updated along with the source, so mention it without -v too
+            if (!$io->isVerbose()) {
+                $io->write($message, false);
+            }
+            $io->write(': <comment>copied, because it cannot be linked</comment>');
         }
     }
 }

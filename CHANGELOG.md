@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- Replace existing NTFS junctions and broken links
+
 ## [0.4.0] - 2026-12-08
 
 ### Added

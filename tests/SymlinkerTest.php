@@ -56,6 +56,26 @@ final class SymlinkerTest extends TestCase
         self::assertStringEqualsFile('web/css/new.css', 'new');
     }
 
+    public function testReplacesExistingLink(): void
+    {
+        $this->symlink(['acme/assets' => ['dist/css' => 'web/assets']]);
+        $this->symlink(['acme/assets' => ['dist/js' => 'web/assets']]);
+
+        self::assertFileExists('web/assets/app.js');
+        self::assertFileDoesNotExist('web/assets/app.css');
+        self::assertFileExists('vendor/acme/assets/dist/css/app.css');
+    }
+
+    public function testReplacesBrokenLink(): void
+    {
+        $this->symlink(['acme/assets' => ['dist/css' => 'web/assets']]);
+        (new Filesystem())->removeDirectory('vendor/acme/assets/dist/css');
+        $this->symlink(['acme/assets' => ['dist/js' => 'web/assets']]);
+
+        self::assertFileExists('web/assets/app.js');
+        self::assertFileDoesNotExist('vendor/acme/assets/dist/css');
+    }
+
     public function testSkipsPackageThatIsNotInstalled(): void
     {
         $output = $this->symlink(['acme/other' => ['dist' => 'web/other']]);

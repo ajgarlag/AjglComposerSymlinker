@@ -88,7 +88,9 @@ Create the symlinks definition adding a `ajgl-symlinks` section inside the `extr
 }
 ```
 
-As you can see, you can link directories or files. On **Windows** platform, the links will be created using the junction feature of NTFS, so you can only link directories.
+As you can see, you can link directories or files. On **Windows** platform, the links will be created using the junction feature of NTFS, which only works for directories.
+
+Whatever cannot be linked will be copied: files on Windows, and files and directories on file systems without symlinks. The copies are replaced each time you execute `composer install` or `composer update`, so do not edit them or put files into them.
 
 ### 3. Execute composer
 

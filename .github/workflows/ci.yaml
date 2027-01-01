@@ -27,3 +27,27 @@ jobs:
 
             -   name: check coding standards
                 run: vendor/bin/php-cs-fixer fix --dry-run --diff --ansi
+
+    tests:
+        name: Tests (PHP ${{ matrix.php-version }}, ${{ matrix.os }})
+        runs-on: ${{ matrix.os }}
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+                php-version: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        steps:
+            -   name: checkout
+                uses: actions/checkout@v7
+
+            -   name: set up php
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: ${{ matrix.php-version }}
+                    tools: composer
+
+            -   name: install composer dependencies
+                uses: ramsey/composer-install@v4
+
+            -   name: run tests
+                run: vendor/bin/phpunit

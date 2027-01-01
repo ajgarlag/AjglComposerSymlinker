@@ -4,6 +4,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Copy files and directories that cannot be linked
+
+### Fixed
+- Replace existing NTFS junctions and broken links
+
 ## [0.4.0] - 2026-12-08
 
 ### Added

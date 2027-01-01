@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2027-01-01
+
 ### Added
 - Copy files and directories that cannot be linked
 
@@ -75,7 +77,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## 0.1.0 - 2016-05-24
 
-[Unreleased]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.4.1...HEAD
+[0.4.1]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.4.0...0.4.1
 [0.4.0]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.3.1...0.4.0
 [0.3.1]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/ajgarlag/AjglComposerSymlinker/compare/0.2.5...0.3.0
